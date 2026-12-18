@@ -780,59 +780,86 @@
         </div>
       </section>
 
-      <!-- ROW 3: OTHER PROJECTS -->
-      <article class="card card-interactive col-6 proj-card">
+      <!-- ROW 3: OTHER PROJECTS (3-COL BENTO) -->
+      <article class="card card-interactive col-4 proj-card">
         <div>
           <div class="proj-card-head">
-            <div class="eyebrow mono">Capstone Project · BPVP Banda Aceh</div>
+            <div class="eyebrow mono">Capstone · BPVP Aceh</div>
             <span class="mono" style="font-size:11.5px;color:var(--faint);">2026</span>
           </div>
           <h3 class="proj-card-title">
-            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer">SIAKAD — Student Data Management System ↗</a>
+            <a href="https://github.com/iqblq/siakad-fullstack" target="_blank" rel="noopener noreferrer">SIAKAD — Student Data System ↗</a>
           </h3>
           <p class="proj-sub" data-i18n="siakad_sub">
-            Fullstack student data platform with real-time analytics dashboard, dual-view (Table &amp; Card Grid), live multi-filter search, strict CRUD validation, and one-click CSV/JSON export.
+            Fullstack student data platform with real-time analytics, dual-view (Table &amp; Card Grid), live multi-filter search, CRUD validation, and CSV/JSON export.
           </p>
         </div>
         <div>
           <div class="tags mono">
-            <span class="tag">React 19</span>
-            <span class="tag">Tailwind CSS</span>
+            <span class="tag">React</span>
+            <span class="tag">Tailwind</span>
             <span class="tag">SWR</span>
-            <span class="tag">Node.js</span>
             <span class="tag">Express v5</span>
-            <span class="tag">MySQL2</span>
+            <span class="tag">MySQL</span>
           </div>
           <div class="btn-row">
-            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
-            <button type="button" class="btn" onclick="openCaseStudy('siakad')" data-i18n="btn_details">Project Details</button>
+            <a href="https://github.com/iqblq/siakad-fullstack" target="_blank" rel="noopener noreferrer" class="btn btn-ink">GitHub ↗</a>
+            <button type="button" class="btn" onclick="openCaseStudy('siakad')" data-i18n="btn_details">Details</button>
           </div>
         </div>
       </article>
 
-      <article class="card card-interactive col-6 proj-card">
+      <article class="card card-interactive col-4 proj-card">
         <div>
           <div class="proj-card-head">
-            <div class="eyebrow mono">Undergraduate Thesis · Generative AI</div>
+            <div class="eyebrow mono">Fullstack CRUD · REST API</div>
             <span class="mono" style="font-size:11.5px;color:var(--faint);">2026</span>
           </div>
           <h3 class="proj-card-title">
-            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer">Generative AI Stunting Education Chatbot ↗</a>
+            <a href="https://github.com/iqblq/product-management-fullstack" target="_blank" rel="noopener noreferrer">Product Management System ↗</a>
           </h3>
-          <p class="proj-sub" data-i18n="chatbot_sub">
-            Automated maternal &amp; child health education chatbot powered by Google Gemini API and n8n workflow orchestration, evaluated on response accuracy, relevance, and latency.
+          <p class="proj-sub" data-i18n="produk_sub">
+            Fullstack product catalog &amp; inventory management app powered by Express v5 REST API with MySQL2 connection pooling and modular React UI.
           </p>
         </div>
         <div>
           <div class="tags mono">
-            <span class="tag">Google Gemini API</span>
-            <span class="tag">n8n Workflow</span>
-            <span class="tag">Python</span>
-            <span class="tag">Evaluation Metrics</span>
+            <span class="tag">React</span>
+            <span class="tag">Tailwind</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Express v5</span>
+            <span class="tag">MySQL2 Pool</span>
           </div>
           <div class="btn-row">
+            <a href="https://github.com/iqblq/product-management-fullstack" target="_blank" rel="noopener noreferrer" class="btn btn-ink">GitHub ↗</a>
+            <button type="button" class="btn" onclick="openCaseStudy('produk')" data-i18n="btn_details">Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card-interactive col-4 proj-card">
+        <div>
+          <div class="proj-card-head">
+            <div class="eyebrow mono">Thesis · AI Agent (n8n)</div>
+            <span class="mono" style="font-size:11.5px;color:var(--faint);">2026</span>
+          </div>
+          <h3 class="proj-card-title">
+            <a href="javascript:void(0)" onclick="openCaseStudy('chatbot')">SehatBot — AI Stunting Agent ↗</a>
+          </h3>
+          <p class="proj-sub" data-i18n="chatbot_sub">
+            Webhook-driven LangChain AI Agent (Google Gemini + n8n) with anti-hallucination health-facility tool calling, windowed session memory, and automated Google Sheets evaluation logging.
+          </p>
+        </div>
+        <div>
+          <div class="tags mono">
+            <span class="tag">Gemini API</span>
+            <span class="tag">n8n Agent</span>
+            <span class="tag">Tool Calling</span>
+            <span class="tag">Webhook API</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-accent" onclick="openCaseStudy('chatbot')" data-i18n="btn_arch">Architecture</button>
             <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
-            <button type="button" class="btn" onclick="openCaseStudy('chatbot')" data-i18n="btn_details">Project Details</button>
           </div>
         </div>
       </article>
@@ -964,11 +991,14 @@
         <button type="button" class="cmd-item" data-q="case study sipantas architecture" onclick="closeCmd(); openCaseStudy('sipantas')">
           <span>Read SI-PANTAS PRO Case Study</span><span class="cmd-hint mono">Modal</span>
         </button>
-        <button type="button" class="cmd-item" data-q="siakad react express mysql" onclick="closeCmd(); openCaseStudy('siakad')">
-          <span>Read SIAKAD Project Details</span><span class="cmd-hint mono">Modal</span>
-        </button>
-        <button type="button" class="cmd-item" data-q="chatbot gemini n8n thesis" onclick="closeCmd(); openCaseStudy('chatbot')">
-          <span>Read AI Stunting Chatbot Details</span><span class="cmd-hint mono">Modal</span>
+        <a href="https://github.com/iqblq/siakad-fullstack" target="_blank" rel="noopener noreferrer" class="cmd-item" data-q="siakad react express mysql github repo">
+          <span>Open SIAKAD Repository (GitHub)</span><span class="cmd-hint mono">↗</span>
+        </a>
+        <a href="https://github.com/iqblq/product-management-fullstack" target="_blank" rel="noopener noreferrer" class="cmd-item" data-q="product management produk express mysql github repo">
+          <span>Open Product Management Repo (GitHub)</span><span class="cmd-hint mono">↗</span>
+        </a>
+        <button type="button" class="cmd-item" data-q="sehatbot chatbot gemini n8n thesis architecture" onclick="closeCmd(); openCaseStudy('chatbot')">
+          <span>Read SehatBot AI Agent Architecture</span><span class="cmd-hint mono">Modal</span>
         </button>
         <a href="cv/CV_Muhammad_Iqbal_2026_ATS_EN.pdf" download class="cmd-item" data-q="download resume cv english pdf">
           <span>Download Resume (EN · PDF)</span><span class="cmd-hint mono">↓</span>
@@ -1033,9 +1063,11 @@
         sipantas_sub: 'Cloud executive portal for Kanwil DJPb Provinsi Aceh (Ministry of Finance RI) uniting APBN/TKD analytics, MyIntress 7-KPPN KPIs, and public read-only Action Matrix (DAMS · MTL).',
         btn_live: 'Open Live Portal',
         btn_case: 'Read Case Study',
-        btn_details: 'Project Details',
-        siakad_sub: 'Fullstack student data platform with real-time analytics dashboard, dual-view (Table & Card Grid), live multi-filter search, strict CRUD validation, and one-click CSV/JSON export.',
-        chatbot_sub: 'Automated maternal & child health education chatbot powered by Google Gemini API and n8n workflow orchestration, evaluated on response accuracy, relevance, and latency.',
+        btn_details: 'Details',
+        btn_arch: 'Architecture',
+        siakad_sub: 'Fullstack student data platform with real-time analytics, dual-view (Table & Card Grid), live multi-filter search, CRUD validation, and CSV/JSON export.',
+        produk_sub: 'Fullstack product catalog & inventory management app powered by Express v5 REST API with MySQL2 connection pooling and modular React UI.',
+        chatbot_sub: 'Webhook-driven LangChain AI Agent (Google Gemini + n8n) with anti-hallucination health-facility tool calling, windowed session memory, and automated Google Sheets evaluation logging.',
         exp_eyebrow: 'Experience & Education',
         exp_djpb: 'Architected & deployed SI-PANTAS PRO, migrated 37,700+ rows from SQLite to Cloud Supabase PostgreSQL, optimized Vercel Singapore (sin1) performance by 13×, and delivered official Data Analytics Sharing Session to Bidang SKKI staff.',
         exp_tvri: 'Monitored operational networks and broadcast transmission equipment, analyzed server & LAN topologies, and authored technical observation reports.',
@@ -1054,9 +1086,11 @@
         sipantas_sub: 'Portal eksekutif cloud Kanwil DJPb Provinsi Aceh (Kemenkeu RI) yang menyatukan analitik APBN/TKD, kinerja 7 KPPN MyIntress, dan Matriks Tindak Lanjut (DAMS · MTL) mode baca publik.',
         btn_live: 'Buka Web Live',
         btn_case: 'Baca Case Study',
-        btn_details: 'Detail Proyek',
+        btn_details: 'Detail',
+        btn_arch: 'Arsitektur',
         siakad_sub: 'Aplikasi manajemen data siswa fullstack dengan dashboard analitik real-time, dual-view (Tabel & Card Grid), live multi-filter search, validasi CRUD, dan ekspor CSV/JSON.',
-        chatbot_sub: 'Chatbot edukasi pencegahan stunting otomatis berbasis Google Gemini API dan orkestrasi workflow n8n, dievaluasi berdasarkan akurasi, relevansi, dan latensi respons.',
+        produk_sub: 'Aplikasi katalog & manajemen produk fullstack dengan REST API Express v5, MySQL2 connection pooling, dan antarmuka React modular.',
+        chatbot_sub: 'AI Agent LangChain berbasis Webhook (Google Gemini + n8n) dilengkapi tool calling fasilitas kesehatan anti-halusinasi, memori sesi, dan logging evaluasi otomatis ke Google Sheets.',
         exp_eyebrow: 'Pengalaman & Pendidikan',
         exp_djpb: 'Membangun & men-deploy SI-PANTAS PRO, memigrasikan 37.700+ baris dari SQLite ke Cloud Supabase PostgreSQL, mengoptimasi Vercel Singapura (sin1) hingga 13× lebih cepat, serta menjadi pemateri Sharing Session Data Analytics Bidang SKKI.',
         exp_tvri: 'Memantau jaringan komputer operasional dan perangkat transmisi penyiaran, menganalisis topologi server/LAN, serta menyusun laporan teknis observasi IT.',
@@ -1121,23 +1155,41 @@
             <li><strong>Reporting:</strong> Built-in CSV and JSON data export for administrative reporting.</li>
           </ul>
           <div class="btn-row">
-            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer" class="btn btn-ink">View on GitHub ↗</a>
+            <a href="https://github.com/iqblq/siakad-fullstack" target="_blank" rel="noopener noreferrer" class="btn btn-ink">View Repository on GitHub ↗</a>
+          </div>
+        `
+      },
+      produk: {
+        eyebrow: 'Fullstack REST API · React + Express v5 + MySQL2',
+        title: 'Product Management System',
+        html: `
+          <p style="color:var(--muted);margin-bottom:12px;">
+            Modular fullstack product &amp; inventory management web application built with decoupled REST API and React client.
+          </p>
+          <ul class="modal-list">
+            <li><strong>Backend API (<code>api-produk/</code>):</strong> Express.js v5 RESTful endpoints backed by <strong>MySQL2 Connection Pool</strong> (<code>connectionLimit: 10</code>) with CORS &amp; structured controller/route separation.</li>
+            <li><strong>Frontend (<code>frontend/</code>):</strong> React + Tailwind CSS with modular components (<code>daftarProduk</code>, <code>tambahProduk</code>, <code>editProduk</code>, <code>DeleteModal</code>, <code>Toast</code>).</li>
+          </ul>
+          <div class="btn-row">
+            <a href="https://github.com/iqblq/product-management-fullstack" target="_blank" rel="noopener noreferrer" class="btn btn-ink">View Repository on GitHub ↗</a>
           </div>
         `
       },
       chatbot: {
-        eyebrow: 'Undergraduate Thesis · UIN Ar-Raniry Banda Aceh',
-        title: 'Generative AI Stunting Education Chatbot',
+        eyebrow: 'Undergraduate Thesis · LangChain AI Agent (n8n + Google Gemini)',
+        title: 'SehatBot — Stunting Education AI Agent (Banda Aceh)',
         html: `
           <p style="color:var(--muted);margin-bottom:12px;">
-            Automated public-health education assistant combining Google Gemini LLM responses with low-code workflow automation.
+            Production n8n agent workflow serving Banda Aceh high-school students with stunting, nutrition, anemia, and PHBS education — engineered with strict tool-calling guardrails.
           </p>
           <ul class="modal-list">
-            <li><strong>Architecture:</strong> Orchestrated conversational pipelines in <strong>n8n</strong> connected to <strong>Google Gemini API</strong> with curated maternal/child health prompt guardrails.</li>
-            <li><strong>Evaluation:</strong> Benchmarked response accuracy, clinical relevance, and latency across structured test scenarios using Python.</li>
+            <li><strong>Webhook API Pipeline:</strong> <code>POST /chatbot</code> → LangChain <strong>AI Agent</strong> (Google Gemini Chat Model, <code>maxOutputTokens: 1024</code>) → <code>Edit Fields</code> → <code>Respond to Webhook</code>.</li>
+            <li><strong>Anti-Hallucination Tool Calling:</strong> Enforces mandatory calls to the <code>fasilitas_kesehatan_banda_aceh</code> Google Sheets Tool for all Puskesmas, Hospital, Clinic, Posyandu, and Google Maps queries — strictly returning verified URLs and structured locations without model fabrication.</li>
+            <li><strong>Session Memory:</strong> Windowed conversation memory (<code>memoryBufferWindow</code>) keyed per client session (<code>x-forwarded-for</code>).</li>
+            <li><strong>Automated Evaluation Telemetry:</strong> Appends every interaction (<code>Timestamp</code>, <code>SessionID</code>, <code>UserQuestion</code>, <code>AIResponse</code>, <code>ExecutionID</code>) to <em>Log Chatbot Stunting</em> in Google Sheets for thesis performance evaluation.</li>
           </ul>
           <div class="btn-row">
-            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer" class="btn btn-ink">View on GitHub ↗</a>
+            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer" class="btn btn-ink">View GitHub Profile ↗</a>
           </div>
         `
       }
