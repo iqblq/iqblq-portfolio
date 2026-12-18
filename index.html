@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Iqbal — Fullstack Developer</title>
+  <meta name="description" content="Muhammad Iqbal, S.Kom. — Fullstack Web Developer based in Banda Aceh. Laravel, React, Next.js, PostgreSQL, Supabase, Docker." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f4f1;
+      --card: #ffffff;
+      --card-subtle: #fafaf8;
+      --card-hover: #fcfcfa;
+      --text: #111214;
+      --muted: #52555c;
+      --faint: #787c86;
+      --border: #e4e4df;
+      --border-strong: #cfcfc8;
+      --ink: #111214;
+      --ink-fg: #ffffff;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --tag-bg: #f3f3ef;
+      --tag-text: #383b42;
+      --shadow: 0 1px 2px rgba(17, 18, 20, 0.04);
+      --shadow-hover: 0 10px 28px -14px rgba(17, 18, 20, 0.14);
+    }
+
+    html.dark {
+      --bg: #0c0d10;
+      --card: #14161b;
+      --card-subtle: #191c22;
+      --card-hover: #1b1e25;
+      --text: #f3f4f6;
+      --muted: #a1a7b3;
+      --faint: #747a87;
+      --border: #252831;
+      --border-strong: #363b47;
+      --ink: #f3f4f6;
+      --ink-fg: #0c0d10;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --accent-border: rgba(96, 165, 250, 0.25);
+      --tag-bg: #1e2129;
+      --tag-text: #d1d5db;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 14px 32px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--ink-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .kbd {
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--tag-bg);
+      color: var(--faint);
+    }
+
+    /* BENTO GRID */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .card-interactive:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-8  { grid-column: span 8; }
+    .col-7  { grid-column: span 7; }
+    .col-6  { grid-column: span 6; }
+    .col-5  { grid-column: span 5; }
+    .col-4  { grid-column: span 4; }
+
+    /* HERO CARD */
+    .eyebrow {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--faint);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.16;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 600px;
+      margin-bottom: 20px;
+    }
+
+    .hero-copy strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--card-subtle);
+    }
+
+    .btn-ink {
+      background: var(--ink);
+      color: var(--ink-fg);
+      border-color: var(--ink);
+    }
+
+    .btn-ink:hover {
+      opacity: 0.88;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .btn-accent:hover {
+      filter: brightness(0.97);
+    }
+
+    /* CONTEXT / STATUS CARD */
+    .context-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .meta-row:first-of-type { padding-top: 0; }
+    .meta-row:last-of-type { border-bottom: none; padding-bottom: 0; }
+    .meta-k { color: var(--faint); }
+    .meta-v { color: var(--text); font-weight: 600; text-align: right; }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .social-link:hover {
+      border-color: var(--border-strong);
+      background: var(--card);
+    }
+
+    /* FEATURED CASE STUDY BENTO */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .browser-frame {
+      display: block;
+      text-decoration: none;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .browser-frame:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card-subtle);
+      font-size: 11px;
+      color: var(--faint);
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .browser-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top left;
+    }
+
+    .proj-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .proj-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+    }
+
+    .kpi-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--faint);
+      margin-top: 2px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 1px solid var(--border);
+    }
+
+    /* SECONDARY PROJECT CARDS */
+    .proj-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .proj-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .proj-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .proj-card-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .proj-card-title a:hover {
+      text-decoration: underline;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tl-item {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .tl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tl-role {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .tl-date {
+      font-size: 11.5px;
+      color: var(--faint);
+    }
+
+    .tl-org {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 1px;
+      margin-bottom: 5px;
+    }
+
+    .tl-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* STACK */
+    .stack-group {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stack-group:first-of-type { padding-top: 0; }
+    .stack-group:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+    .stack-cat {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--faint);
+      margin-bottom: 6px;
+    }
+
+    .stack-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 24px;
+      padding: 18px 4px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--faint);
+    }
+
+    /* MODAL (CASE STUDY & COMMAND PALETTE) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 12, 16, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { color: var(--text); }
+
+    .modal-list {
+      margin-left: 18px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .modal-list li { margin-bottom: 6px; }
+    .modal-list strong { color: var(--text); }
+
+    /* Command Palette */
+    .cmd-box {
+      max-width: 480px;
+      padding: 12px;
+    }
+
+    .cmd-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .cmd-item:hover {
+      background: var(--tag-bg);
+    }
+
+    .cmd-hint {
+      font-size: 11px;
+      color: var(--faint);
+    }
+
+    @media (max-width: 860px) {
+      .col-8, .col-7, .col-6, .col-5, .col-4 { grid-column: span 12; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 24px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+      <a href="#" class="brand">
+        <span class="brand-mark mono">IQ</span>
+        <span class="brand-name">Muhammad Iqbal</span>
+      </a>
+      <div class="top-controls">
+        <button type="button" class="ctrl-btn" onclick="openCmd()">
+          <span>Quick Menu</span>
+          <span class="kbd mono">Ctrl K</span>
+        </button>
+        <button type="button" class="ctrl-btn mono" id="langBtn" onclick="toggleLang()">ID</button>
+        <button type="button" class="ctrl-btn mono" id="themeBtn" onclick="toggleTheme()">Dark</button>
+      </div>
+    </header>
+
+    <!-- BENTO GRID -->
+    <main class="bento">
+
+      <!-- ROW 1 LEFT: HERO -->
+      <section class="card col-8">
+        <div class="eyebrow mono" data-i18n="hero_eyebrow">Fullstack Web Developer · S.Kom.</div>
+        <h1 class="hero-title" data-i18n="hero_title">
+          Designing &amp; shipping fast web systems for real operations.
+        </h1>
+        <p class="hero-copy" data-i18n="hero_copy">
+          I'm <strong>Muhammad Iqbal</strong>, an Information Technology graduate (GPA 3.50/4.00) currently serving as a Software Developer Intern at <strong>Kanwil DJPb Provinsi Aceh — Ministry of Finance RI</strong>. Focused on Laravel, React 19, Next.js, PostgreSQL (Supabase), Docker, and automated ETL pipelines.
+        </p>
+        <div class="btn-row">
+          <a href="cv/CV_Muhammad_Iqbal_2026_ATS_EN.pdf" download class="btn btn-ink">Resume (EN) ↓</a>
+          <a href="cv/CV_Muhammad_Iqbal_2026_ATS.pdf" download class="btn">CV (ID) ↓</a>
+          <button type="button" class="btn" id="copyEmailBtn" onclick="copyEmail()">ikbalaja3434@gmail.com</button>
+        </div>
+      </section>
+
+      <!-- ROW 1 RIGHT: LIVE CONTEXT & LINKS -->
+      <aside class="card col-4 context-card">
+        <div>
+          <div class="eyebrow mono" data-i18n="ctx_eyebrow">Currently</div>
+          <div class="meta-row">
+            <span class="meta-k" data-i18n="ctx_role_k">Role</span>
+            <span class="meta-v">Software Dev Intern</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-k" data-i18n="ctx_org_k">Org</span>
+            <span class="meta-v">Kanwil DJPb Aceh</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-k" data-i18n="ctx_loc_k">Location</span>
+            <span class="meta-v">Banda Aceh, ID</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-k" data-i18n="ctx_time_k">Local Time</span>
+            <span class="meta-v mono" id="wibClock">--:-- WIB</span>
+          </div>
+        </div>
+
+        <div class="social-grid">
+          <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer" class="social-link">
+            <span>GitHub</span><span class="mono">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/iqblq/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <span>LinkedIn</span><span class="mono">↗</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- ROW 2: FEATURED PROJECT (SI-PANTAS PRO WITH REAL SCREENSHOT) -->
+      <section class="card col-12">
+        <div class="featured-grid">
+          <a href="https://sipantas-three.vercel.app" target="_blank" rel="noopener noreferrer" class="browser-frame" title="Open live SI-PANTAS PRO portal">
+            <div class="browser-bar mono">
+              <span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+              <span>sipantas-three.vercel.app</span>
+              <span>Live ↗</span>
+            </div>
+            <img src="assets/sipantas-preview.png" alt="SI-PANTAS PRO Live Dashboard Screenshot" loading="eager" />
+          </a>
+
+          <div>
+            <div class="eyebrow mono">Featured Production System · 2026</div>
+            <h2 class="proj-title">SI-PANTAS PRO</h2>
+            <p class="proj-sub" data-i18n="sipantas_sub">
+              Cloud executive portal for Kanwil DJPb Provinsi Aceh (Ministry of Finance RI) uniting APBN/TKD analytics, MyIntress 7-KPPN KPIs, and public read-only Action Matrix (DAMS · MTL).
+            </p>
+
+            <div class="kpi-grid mono">
+              <div class="kpi-box">
+                <div class="kpi-val">Rp 64.1T</div>
+                <div class="kpi-lbl">789 Satker · 7 KPPN</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">7.3s → 0.5s</div>
+                <div class="kpi-lbl">Vercel sin1 + Supabase</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">-90% HTML</div>
+                <div class="kpi-lbl">2.70 MB → 270 KB</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-val">&lt; 3 min ETL</div>
+                <div class="kpi-lbl">Was 2–3 days manual</div>
+              </div>
+            </div>
+
+            <div class="tags mono">
+              <span class="tag">PHP 8.4</span>
+              <span class="tag">Laravel</span>
+              <span class="tag">Livewire</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">Vercel sin1</span>
+            </div>
+
+            <div class="btn-row">
+              <a href="https://sipantas-three.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-ink">
+                <span data-i18n="btn_live">Open Live Portal</span> ↗
+              </a>
+              <button type="button" class="btn btn-accent" onclick="openCaseStudy('sipantas')" data-i18n="btn_case">
+                Read Case Study
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROW 3: OTHER PROJECTS -->
+      <article class="card card-interactive col-6 proj-card">
+        <div>
+          <div class="proj-card-head">
+            <div class="eyebrow mono">Capstone Project · BPVP Banda Aceh</div>
+            <span class="mono" style="font-size:11.5px;color:var(--faint);">2026</span>
+          </div>
+          <h3 class="proj-card-title">
+            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer">SIAKAD — Student Data Management System ↗</a>
+          </h3>
+          <p class="proj-sub" data-i18n="siakad_sub">
+            Fullstack student data platform with real-time analytics dashboard, dual-view (Table &amp; Card Grid), live multi-filter search, strict CRUD validation, and one-click CSV/JSON export.
+          </p>
+        </div>
+        <div>
+          <div class="tags mono">
+            <span class="tag">React 19</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">SWR</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Express v5</span>
+            <span class="tag">MySQL2</span>
+          </div>
+          <div class="btn-row">
+            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
+            <button type="button" class="btn" onclick="openCaseStudy('siakad')" data-i18n="btn_details">Project Details</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card-interactive col-6 proj-card">
+        <div>
+          <div class="proj-card-head">
+            <div class="eyebrow mono">Undergraduate Thesis · Generative AI</div>
+            <span class="mono" style="font-size:11.5px;color:var(--faint);">2026</span>
+          </div>
+          <h3 class="proj-card-title">
+            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer">Generative AI Stunting Education Chatbot ↗</a>
+          </h3>
+          <p class="proj-sub" data-i18n="chatbot_sub">
+            Automated maternal &amp; child health education chatbot powered by Google Gemini API and n8n workflow orchestration, evaluated on response accuracy, relevance, and latency.
+          </p>
+        </div>
+        <div>
+          <div class="tags mono">
+            <span class="tag">Google Gemini API</span>
+            <span class="tag">n8n Workflow</span>
+            <span class="tag">Python</span>
+            <span class="tag">Evaluation Metrics</span>
+          </div>
+          <div class="btn-row">
+            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
+            <button type="button" class="btn" onclick="openCaseStudy('chatbot')" data-i18n="btn_details">Project Details</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ROW 4 LEFT: EXPERIENCE & EDUCATION -->
+      <section class="card col-7">
+        <div class="eyebrow mono" data-i18n="exp_eyebrow">Experience &amp; Education</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-role">Software Developer Intern (MagangHub Batch 3A)</span>
+              <span class="tl-date mono">Nov 2026 – Present</span>
+            </div>
+            <div class="tl-org">Kanwil DJPb Provinsi Aceh — Ministry of Finance RI · Bidang SKKI</div>
+            <p class="tl-desc" data-i18n="exp_djpb">
+              Architected &amp; deployed SI-PANTAS PRO, migrated 37,700+ rows from SQLite to Cloud Supabase PostgreSQL, optimized Vercel Singapore (sin1) performance by 13×, and delivered official Data Analytics Sharing Session to Bidang SKKI staff.
+            </p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-role">IT Support Intern (IT Infrastructure)</span>
+              <span class="tl-date mono">Jul – Sep 2025</span>
+            </div>
+            <div class="tl-org">LPP TVRI Stasiun Aceh · Aceh Besar</div>
+            <p class="tl-desc" data-i18n="exp_tvri">
+              Monitored operational networks and broadcast transmission equipment, analyzed server &amp; LAN topologies, and authored technical observation reports.
+            </p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-top">
+              <span class="tl-role">B.Sc. in Information Technology (S.Kom.)</span>
+              <span class="tl-date mono">2022 – 2026</span>
+            </div>
+            <div class="tl-org">Universitas Islam Negeri Ar-Raniry Banda Aceh · GPA 3.50 / 4.00</div>
+            <p class="tl-desc" data-i18n="exp_edu">
+              Certified in Web Development (Node.js &amp; React — BPVP Kemnaker RI), SQL &amp; Relational Databases (IBM), AWS Educate Cloud 101, and Gen AI / Data Science (Microsoft Azure &amp; Fabric).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROW 4 RIGHT: TECHNICAL STACK -->
+      <section class="card col-5">
+        <div class="eyebrow mono" data-i18n="stack_eyebrow">Technical Stack</div>
+
+        <div class="stack-group">
+          <div class="stack-cat mono">Backend &amp; APIs</div>
+          <div class="stack-items mono">
+            <span class="tag">PHP 8.4</span>
+            <span class="tag">Laravel</span>
+            <span class="tag">Livewire</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Express.js</span>
+            <span class="tag">REST API</span>
+            <span class="tag">RBAC</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-cat mono">Frontend &amp; UI</div>
+          <div class="stack-items mono">
+            <span class="tag">React 19</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">JavaScript ES6+</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">Alpine.js</span>
+            <span class="tag">Vite</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-cat mono">Database, Cloud &amp; DevOps</div>
+          <div class="stack-items mono">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Supabase</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Vercel</span>
+            <span class="tag">Git</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-cat mono">Data, AI &amp; Automation</div>
+          <div class="stack-items mono">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">SQL ETL</span>
+            <span class="tag">n8n</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">Azure AI</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <span class="mono">© 2026 Muhammad Iqbal (iqblq)</span>
+      <span class="mono">Banda Aceh, Indonesia · Press Ctrl+K for quick menu</span>
+    </footer>
+  </div>
+
+  <!-- CASE STUDY MODAL -->
+  <div id="caseModal" class="modal-backdrop" onclick="if(event.target===this) closeCaseStudy()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div id="cmEyebrow" class="eyebrow mono" style="margin-bottom:4px;">Case Study</div>
+          <h3 id="cmTitle" style="font-size:18px;font-weight:800;letter-spacing:-0.02em;"></h3>
+        </div>
+        <button type="button" class="modal-close mono" onclick="closeCaseStudy()">ESC</button>
+      </div>
+      <div id="cmBody"></div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE (CTRL+K / /) -->
+  <div id="cmdModal" class="modal-backdrop" onclick="if(event.target===this) closeCmd()">
+    <div class="modal-box cmd-box">
+      <input id="cmdInput" type="text" class="cmd-input" placeholder="Type a command or jump to project..." oninput="filterCmd(this.value)" />
+      <div id="cmdList">
+        <a href="https://sipantas-three.vercel.app" target="_blank" rel="noopener noreferrer" class="cmd-item" data-q="sipantas live portal web">
+          <span>Open Live SI-PANTAS PRO</span><span class="cmd-hint mono">↗</span>
+        </a>
+        <button type="button" class="cmd-item" data-q="case study sipantas architecture" onclick="closeCmd(); openCaseStudy('sipantas')">
+          <span>Read SI-PANTAS PRO Case Study</span><span class="cmd-hint mono">Modal</span>
+        </button>
+        <button type="button" class="cmd-item" data-q="siakad react express mysql" onclick="closeCmd(); openCaseStudy('siakad')">
+          <span>Read SIAKAD Project Details</span><span class="cmd-hint mono">Modal</span>
+        </button>
+        <button type="button" class="cmd-item" data-q="chatbot gemini n8n thesis" onclick="closeCmd(); openCaseStudy('chatbot')">
+          <span>Read AI Stunting Chatbot Details</span><span class="cmd-hint mono">Modal</span>
+        </button>
+        <a href="cv/CV_Muhammad_Iqbal_2026_ATS_EN.pdf" download class="cmd-item" data-q="download resume cv english pdf">
+          <span>Download Resume (EN · PDF)</span><span class="cmd-hint mono">↓</span>
+        </a>
+        <a href="cv/CV_Muhammad_Iqbal_2026_ATS.pdf" download class="cmd-item" data-q="download cv indonesia pdf">
+          <span>Download CV (ID · PDF)</span><span class="cmd-hint mono">↓</span>
+        </a>
+        <button type="button" class="cmd-item" data-q="copy email contact" onclick="closeCmd(); copyEmail()">
+          <span>Copy Email (ikbalaja3434@gmail.com)</span><span class="cmd-hint mono">Copy</span>
+        </button>
+        <button type="button" class="cmd-item" data-q="toggle dark light theme" onclick="closeCmd(); toggleTheme()">
+          <span>Toggle Dark / Light Mode</span><span class="cmd-hint mono">Theme</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Live Banda Aceh (WIB / UTC+7) Clock
+    function updateWibClock() {
+      const el = document.getElementById('wibClock');
+      if (!el) return;
+      try {
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).format(now);
+        el.textContent = fmt + ' WIB';
+      } catch (e) {
+        el.textContent = 'WIB';
+      }
+    }
+    updateWibClock();
+    setInterval(updateWibClock, 30000);
+
+    // Theme Toggle
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('iqblq-theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeBtn').textContent = isDark ? 'Light' : 'Dark';
+    }
+    if (localStorage.getItem('iqblq-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.getElementById('themeBtn').textContent = 'Light';
+    }
+
+    // Bilingual EN / ID Toggle
+    let currentLang = 'en';
+    const i18n = {
+      en: {
+        hero_eyebrow: 'Fullstack Web Developer · S.Kom.',
+        hero_title: 'Designing & shipping fast web systems for real operations.',
+        hero_copy: "I'm <strong>Muhammad Iqbal</strong>, an Information Technology graduate (GPA 3.50/4.00) currently serving as a Software Developer Intern at <strong>Kanwil DJPb Provinsi Aceh — Ministry of Finance RI</strong>. Focused on Laravel, React 19, Next.js, PostgreSQL (Supabase), Docker, and automated ETL pipelines.",
+        ctx_eyebrow: 'Currently',
+        ctx_role_k: 'Role',
+        ctx_org_k: 'Org',
+        ctx_loc_k: 'Location',
+        ctx_time_k: 'Local Time',
+        sipantas_sub: 'Cloud executive portal for Kanwil DJPb Provinsi Aceh (Ministry of Finance RI) uniting APBN/TKD analytics, MyIntress 7-KPPN KPIs, and public read-only Action Matrix (DAMS · MTL).',
+        btn_live: 'Open Live Portal',
+        btn_case: 'Read Case Study',
+        btn_details: 'Project Details',
+        siakad_sub: 'Fullstack student data platform with real-time analytics dashboard, dual-view (Table & Card Grid), live multi-filter search, strict CRUD validation, and one-click CSV/JSON export.',
+        chatbot_sub: 'Automated maternal & child health education chatbot powered by Google Gemini API and n8n workflow orchestration, evaluated on response accuracy, relevance, and latency.',
+        exp_eyebrow: 'Experience & Education',
+        exp_djpb: 'Architected & deployed SI-PANTAS PRO, migrated 37,700+ rows from SQLite to Cloud Supabase PostgreSQL, optimized Vercel Singapore (sin1) performance by 13×, and delivered official Data Analytics Sharing Session to Bidang SKKI staff.',
+        exp_tvri: 'Monitored operational networks and broadcast transmission equipment, analyzed server & LAN topologies, and authored technical observation reports.',
+        exp_edu: 'Certified in Web Development (Node.js & React — BPVP Kemnaker RI), SQL & Relational Databases (IBM), AWS Educate Cloud 101, and Gen AI / Data Science (Microsoft Azure & Fabric).',
+        stack_eyebrow: 'Technical Stack',
+      },
+      id: {
+        hero_eyebrow: 'Fullstack Web Developer · S.Kom.',
+        hero_title: 'Merancang & membangun sistem web cepat untuk operasional nyata.',
+        hero_copy: 'Saya <strong>Muhammad Iqbal</strong>, lulusan S1 Teknologi Informasi (IPK 3,50/4,00) yang saat ini menjadi Software Developer Intern di <strong>Kanwil DJPb Provinsi Aceh — Kementerian Keuangan RI</strong>. Fokus pada Laravel, React 19, Next.js, PostgreSQL (Supabase), Docker, dan otomasi ETL.',
+        ctx_eyebrow: 'Saat Ini',
+        ctx_role_k: 'Peran',
+        ctx_org_k: 'Instansi',
+        ctx_loc_k: 'Lokasi',
+        ctx_time_k: 'Waktu Lokal',
+        sipantas_sub: 'Portal eksekutif cloud Kanwil DJPb Provinsi Aceh (Kemenkeu RI) yang menyatukan analitik APBN/TKD, kinerja 7 KPPN MyIntress, dan Matriks Tindak Lanjut (DAMS · MTL) mode baca publik.',
+        btn_live: 'Buka Web Live',
+        btn_case: 'Baca Case Study',
+        btn_details: 'Detail Proyek',
+        siakad_sub: 'Aplikasi manajemen data siswa fullstack dengan dashboard analitik real-time, dual-view (Tabel & Card Grid), live multi-filter search, validasi CRUD, dan ekspor CSV/JSON.',
+        chatbot_sub: 'Chatbot edukasi pencegahan stunting otomatis berbasis Google Gemini API dan orkestrasi workflow n8n, dievaluasi berdasarkan akurasi, relevansi, dan latensi respons.',
+        exp_eyebrow: 'Pengalaman & Pendidikan',
+        exp_djpb: 'Membangun & men-deploy SI-PANTAS PRO, memigrasikan 37.700+ baris dari SQLite ke Cloud Supabase PostgreSQL, mengoptimasi Vercel Singapura (sin1) hingga 13× lebih cepat, serta menjadi pemateri Sharing Session Data Analytics Bidang SKKI.',
+        exp_tvri: 'Memantau jaringan komputer operasional dan perangkat transmisi penyiaran, menganalisis topologi server/LAN, serta menyusun laporan teknis observasi IT.',
+        exp_edu: 'Tersertifikasi Web Development (Node.js & React — BPVP Kemnaker RI), SQL & Relational Databases (IBM), AWS Educate Cloud 101, dan Gen AI / Data Science (Microsoft Azure & Fabric).',
+        stack_eyebrow: 'Keterampilan Teknis',
+      }
+    };
+
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'id' : 'en';
+      document.getElementById('langBtn').textContent = currentLang === 'en' ? 'ID' : 'EN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.innerHTML = i18n[currentLang][key];
+      });
+    }
+
+    // Copy Email
+    function copyEmail() {
+      const email = 'ikbalaja3434@gmail.com';
+      const btn = document.getElementById('copyEmailBtn');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(email).then(() => {
+          btn.textContent = '✓ Copied to clipboard';
+          setTimeout(() => btn.textContent = email, 1800);
+        });
+      } else {
+        window.location.href = 'mailto:' + email;
+      }
+    }
+
+    // Case Studies Data
+    const caseStudies = {
+      sipantas: {
+        eyebrow: 'Case Study · Kanwil DJPb Provinsi Aceh (Ministry of Finance RI)',
+        title: 'SI-PANTAS PRO — Cloud Executive Monitoring Portal',
+        html: `
+          <p style="color:var(--muted);margin-bottom:12px;">
+            Built to replace 2–3 days of manual Excel consolidation across SINTESA, MyIntress, and internal action matrices with one real-time cloud portal.
+          </p>
+          <ul class="modal-list">
+            <li><strong>Scale &amp; Accuracy:</strong> Monitors <strong>Rp 64.10T</strong> regional APBN/TKD budgets across <strong>789 Satker, 24 local governments, and 7 KPPN</strong> with verified <strong>Diff = 0</strong> reconciliation.</li>
+            <li><strong>Automated ETL Engine:</strong> Auto-detects 14 SINTESA CSV formats and auto-merges 16 MyIntress <code>.xlsx</code> files per KPPN with smart client-side batching (&le;3.5 MB/request) and persistent audit logs.</li>
+            <li><strong>Cloud Migration &amp; 13× Speedup:</strong> Migrated 37,700+ rows across 41 tables (60 migrations) from local SQLite to <strong>Supabase PostgreSQL</strong> and moved serverless compute to <strong>Vercel Singapore (sin1)</strong>, dropping load times from <strong>7.3s → 0.4–0.6s</strong> and HTML payload by <strong>90%</strong>.</li>
+            <li><strong>Security &amp; Governance:</strong> Public read-only MTL view strips all PII (NIP, email, phone), while internal workspace enforces RBAC and activity logging. Source repo remains private per Ministry of Finance policy.</li>
+          </ul>
+          <div class="btn-row">
+            <a href="https://sipantas-three.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-ink">Open Live Portal ↗</a>
+          </div>
+        `
+      },
+      siakad: {
+        eyebrow: 'Capstone Project · BPVP Banda Aceh (Kemnaker RI)',
+        title: 'SIAKAD — Student Data Management System',
+        html: `
+          <p style="color:var(--muted);margin-bottom:12px;">
+            End-to-end fullstack academic management system developed as the final capstone for the Node.js &amp; React Web Development program.
+          </p>
+          <ul class="modal-list">
+            <li><strong>Frontend:</strong> React 19 + Tailwind CSS + SWR for responsive caching, dual-view switching (Table &amp; Card Grid), and instant multi-filter search.</li>
+            <li><strong>Backend:</strong> Node.js + Express.js v5 REST API backed by MySQL2 connection pooling with server-side validation.</li>
+            <li><strong>Reporting:</strong> Built-in CSV and JSON data export for administrative reporting.</li>
+          </ul>
+          <div class="btn-row">
+            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer" class="btn btn-ink">View on GitHub ↗</a>
+          </div>
+        `
+      },
+      chatbot: {
+        eyebrow: 'Undergraduate Thesis · UIN Ar-Raniry Banda Aceh',
+        title: 'Generative AI Stunting Education Chatbot',
+        html: `
+          <p style="color:var(--muted);margin-bottom:12px;">
+            Automated public-health education assistant combining Google Gemini LLM responses with low-code workflow automation.
+          </p>
+          <ul class="modal-list">
+            <li><strong>Architecture:</strong> Orchestrated conversational pipelines in <strong>n8n</strong> connected to <strong>Google Gemini API</strong> with curated maternal/child health prompt guardrails.</li>
+            <li><strong>Evaluation:</strong> Benchmarked response accuracy, clinical relevance, and latency across structured test scenarios using Python.</li>
+          </ul>
+          <div class="btn-row">
+            <a href="https://github.com/iqblq" target="_blank" rel="noopener noreferrer" class="btn btn-ink">View on GitHub ↗</a>
+          </div>
+        `
+      }
+    };
+
+    function openCaseStudy(key) {
+      const c = caseStudies[key];
+      if (!c) return;
+      document.getElementById('cmEyebrow').textContent = c.eyebrow;
+      document.getElementById('cmTitle').textContent = c.title;
+      document.getElementById('cmBody').innerHTML = c.html;
+      document.getElementById('caseModal').classList.add('open');
+    }
+    function closeCaseStudy() {
+      document.getElementById('caseModal').classList.remove('open');
+    }
+
+    // Command Palette
+    function openCmd() {
+      document.getElementById('cmdModal').classList.add('open');
+      const inp = document.getElementById('cmdInput');
+      inp.value = '';
+      filterCmd('');
+      setTimeout(() => inp.focus(), 20);
+    }
+    function closeCmd() {
+      document.getElementById('cmdModal').classList.remove('open');
+    }
+    function filterCmd(q) {
+      const kw = q.toLowerCase().trim();
+      document.querySelectorAll('#cmdList .cmd-item').forEach(el => {
+        const hay = (el.textContent + ' ' + (el.getAttribute('data-q') || '')).toLowerCase();
+        el.style.display = (!kw || hay.includes(kw)) ? 'flex' : 'none';
+      });
+    }
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCmd();
+      } else if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        openCmd();
+      } else if (e.key === 'Escape') {
+        closeCaseStudy();
+        closeCmd();
+      }
+    });
+  </script>
+</body>
+</html>
